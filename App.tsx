@@ -1,11 +1,11 @@
-
 import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { Uploader } from './components/Uploader';
 import { Loader } from './components/Loader';
 import { ImageGallery } from './components/ImageGallery';
 import { generateStyledImage } from './services/geminiService';
-import { STYLING_PROMPTS, ACCEPTED_FILE_TYPES, MAX_FILE_SIZE_BYTES } from './constants';
+// Fix: Import MAX_FILE_SIZE_MB to use in the error message.
+import { STYLING_PROMPTS, ACCEPTED_FILE_TYPES, MAX_FILE_SIZE_BYTES, MAX_FILE_SIZE_MB } from './constants';
 import { GeneratedImage } from './types';
 
 const App: React.FC = () => {
@@ -37,7 +37,8 @@ const App: React.FC = () => {
     }
 
     if (file.size > MAX_FILE_SIZE_BYTES) {
-      setError(`File is too large. Maximum size is ${MAX_FILE_SIZE_BYTES / 1024 / 1024}MB.`);
+      // Fix: Use the MAX_FILE_SIZE_MB constant for a more maintainable error message.
+      setError(`File is too large. Maximum size is ${MAX_FILE_SIZE_MB}MB.`);
       return;
     }
     

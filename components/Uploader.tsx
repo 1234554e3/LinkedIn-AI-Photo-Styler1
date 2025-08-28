@@ -1,10 +1,10 @@
-
 import React, { useRef } from 'react';
 import { ACCEPTED_FILE_TYPES, MAX_FILE_SIZE_MB } from '../constants';
 import { UploadIcon } from './icons/UploadIcon';
 
 interface UploaderProps {
-  onFileChange: (file: File) => void;
+  // Fix: Update type to allow null, matching the parent component's handler.
+  onFileChange: (file: File | null) => void;
   onGenerate: () => void;
   previewUrl: string | null;
   isLoading: boolean;
@@ -73,7 +73,7 @@ export const Uploader: React.FC<UploaderProps> = ({ onFileChange, onGenerate, pr
         <div className="mt-4 text-center">
           <img src={previewUrl} alt="Image preview" className="max-h-64 mx-auto rounded-lg shadow-md"/>
           <button
-            onClick={() => onFileChange(null as any)} // A bit hacky to clear, but effective
+            onClick={() => onFileChange(null)} // Fix: Removed 'as any' since the onFileChange prop type is now correct.
             className="mt-4 text-sm text-gray-600 hover:text-primary transition-colors"
           >
             Choose a different photo
